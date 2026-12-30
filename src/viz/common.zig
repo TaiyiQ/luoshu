@@ -256,17 +256,17 @@ pub fn drawNotice(font: rl.Font, txt: [:0]const u8) void {
 pub fn styleGui(font: rl.Font) void {
     const int = rl.colorToInt;
     rg.setFont(font);
-    rg.setStyle(.default, .{ .default = .text_size }, FONT);
-    rg.setStyle(.default, .{ .default = .text_spacing }, 1);
-    rg.setStyle(.default, .{ .default = .background_color }, int(palette.panel_bg));
-    rg.setStyle(.default, .{ .default = .line_color }, int(palette.divider));
-    rg.setStyle(.default, .{ .control = .base_color_normal }, int(palette.bg));
-    rg.setStyle(.default, .{ .control = .border_color_normal }, int(palette.divider));
-    rg.setStyle(.default, .{ .control = .text_color_normal }, int(palette.text));
-    rg.setStyle(.default, .{ .control = .base_color_focused }, int(palette.divider));
-    rg.setStyle(.default, .{ .control = .border_color_focused }, int(palette.accent));
-    rg.setStyle(.default, .{ .control = .text_color_focused }, int(palette.text));
-    rg.setStyle(.default, .{ .control = .base_color_pressed }, int(palette.accent));
-    rg.setStyle(.default, .{ .control = .border_color_pressed }, int(palette.accent));
-    rg.setStyle(.default, .{ .control = .text_color_pressed }, int(palette.bg));
+    rg.setStyle(.default, .text_size, FONT);
+    rg.setStyle(.default, .text_spacing, 1);
+    rg.setStyle(.default, .background_color, int(palette.panel_bg));
+    rg.setStyle(.default, .line_color, int(palette.divider));
+    rg.setStyle(.default, .base_color_normal, int(palette.bg));
+    rg.setStyle(.default, .border_color_normal, int(palette.divider));
+    rg.setStyle(.default, .text_color_normal, int(palette.text));
+    rg.setStyle(.default, .base_color_focused, int(palette.divider));
+    rg.setStyle(.default, .border_color_focused, int(palette.accent));
+    rg.setStyle(.default, .text_color_focused, int(palette.text));
+    rg.setStyle(.default, .base_color_pressed, int(palette.accent));
+    rg.setStyle(.default, .border_color_pressed, int(palette.accent));
+    rg.setStyle(.default, .text_color_pressed, int(palette.bg));
 }

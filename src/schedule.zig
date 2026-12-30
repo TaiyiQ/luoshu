@@ -1368,7 +1368,7 @@ test "pickup packs one register column per storage gap" {
     const pos = try gpa.dupe(Point, hw.initial);
     defer gpa.free(pos);
 
-    var in_aod = [_]bool{false} ** 5;
+    var in_aod: [5]bool = @splat(false);
 
     for (hw.frames.items) |frame| {
         const start_aod = in_aod;

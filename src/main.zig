@@ -106,7 +106,7 @@ fn compileJob(
     const compile_ns: u64 = @intCast(compile_start.durationTo(std.Io.Clock.awake.now(init.io)).nanoseconds);
     defer sch.deinit();
 
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         const wanted = try pipeline.czPairs(init.gpa);
         defer init.gpa.free(wanted);
 
