@@ -4,7 +4,7 @@ A neutral atom gate compiler, that compiles [OpenQASM 3](https://openqasm.com/) 
 
 ## Requirements
 
-- [zig](https://ziglang.org/): `>= 0.16.0`
+- [zig](https://ziglang.org/): `>= 0.17.1`
 - [just](https://github.com/casey/just) (optional): Every recipe maps to a plain `zig build` command
 - [jq](https://jqlang.org/) (optional): Only for the `script/bench-*.sh` AB benchmarks
 

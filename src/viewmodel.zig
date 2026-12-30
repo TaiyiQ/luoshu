@@ -673,7 +673,7 @@ test "slot tables reproduce each CZ stage's gates as AOD-over-SLM pairings" {
     // Every timestep row spans the same slots as the SLM row, and the
     // (AOD, SLM) pairings across all timesteps are exactly the stage's
     // CZ gates, each firing once.
-    var fired = [_]usize{0} ** 9;
+    var fired: [9]usize = @splat(0);
     for (round.moveable) |row| {
         try std.testing.expectEqual(round.fixed.len, row.len);
         for (row, round.fixed) |aod, slm| {

@@ -50,7 +50,7 @@ const View = enum(i32) {
     logical,
     schedule,
 
-    const count: i32 = @typeInfo(View).@"enum".fields.len;
+    const count: i32 = @typeInfo(View).@"enum".field_names.len;
 
     // Tab-bar labels for toggleGroup; must match the field order above.
     const labels = "circuit;stages;logical;schedule";
@@ -156,7 +156,7 @@ fn drawHelp(font: rl.Font, sw: f32, sh: f32) void {
 fn drawTabs(font: rl.Font, view: *View, sw: f32) void {
     drawChromeStrip(0, sw, TAB_H, TAB_H);
 
-    var idx: i32 = @intFromEnum(view.*);
+    var idx: i32 = @backingInt(view.*);
     _ = rg.toggleGroup(
         .{
             .x = PAD,
@@ -167,7 +167,7 @@ fn drawTabs(font: rl.Font, view: *View, sw: f32) void {
         View.labels,
         &idx,
     );
-    view.* = @enumFromInt(std.math.clamp(idx, 0, View.count - 1));
+    view.* = @fromBackingInt(std.math.clamp(idx, 0, View.count - 1));
 
     const hint = "1-4 view   r fit   ? shortcuts";
 
@@ -208,6 +208,7 @@ pub fn run(
     });
     rl.setTraceLogLevel(.err);
     rl.initWindow(1280, 800, "luoshu");
+    if (!rl.isWindowReady()) return error.WindowCreationFailed;
     defer rl.closeWindow();
     rl.setTargetFPS(60);
     // Escape is handled manually: it closes a pending frame-box edit first
